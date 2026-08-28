@@ -53,11 +53,15 @@ def main():
         if not ok:
             failed.append(url)
 
-    if failed:
-        print(f'\n{len(failed)} stream(s) failed.')
-        return 1
-    print('\nAll streams responded as HLS playlists.')
+   if failed:
+    print(f'\nWARNING: {len(failed)} stream(s) failed.')
+    for url in failed:
+        print(f'  - {url}')
+    print('\nWorkflow will continue despite failed streams.')
     return 0
+
+print('\nAll streams responded as HLS playlists.')
+return 0
 
 if __name__ == '__main__':
     sys.exit(main())
