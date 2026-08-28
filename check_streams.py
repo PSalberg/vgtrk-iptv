@@ -1,3 +1,4 @@
+import sys
 def main():
     text = PLAYLIST.read_text(encoding='utf-8')
     urls = list(extract_urls(text))
